@@ -21,6 +21,6 @@ class ExampleCommand(pluginName: String?, pluginVersion: String?) :
 	}
 
 	override fun executeSync(@Nonnull ctx: CommandContext) {
-		ctx.sendMessage(Message.raw("Hello from the $pluginName version$pluginVersion plugin!"))
+		ctx.sendMessage(Message.raw("Hello from the $pluginName version $pluginVersion plugin!"))
 	}
 }
