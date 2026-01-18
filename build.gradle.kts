@@ -1,12 +1,14 @@
 plugins {
     `maven-publish`
     id("hytale-mod") version "0.+"
+    id ("java")
+    id ("org.jetbrains.kotlin.jvm") version "2.3.0"
 }
 
 group = "com.example"
 version = "0.1.0"
 val javaVersion = 25
-
+val kotlinVersion = "2.3.0"
 val appData = System.getenv("APPDATA") ?: (System.getenv("HOME") + "/.var/app/com.hypixel.HytaleLauncher/data")
 val hytaleAssets = file("$appData/Hytale/install/release/package/game/latest/Assets.zip")
 
@@ -27,6 +29,15 @@ dependencies {
     } else {
         // Optional: Print a warning so you know why it's missing
         logger.warn("Hytale Assets.zip not found at: ${hytaleAssets.absolutePath}")
+    }
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:${kotlinVersion}")
+}
+
+sourceSets {
+    main {
+        java {
+            setSrcDirs(listOf("src/main/java", "src/main/kotlin") )
+        }
     }
 }
 
@@ -89,7 +100,7 @@ publishing {
     }
 }
 
-// IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
+// IDEA no longer automatically downloads sources/Javadoc jars for dependencies, so we need to explicitly enable the behavior.
 idea {
     module {
         isDownloadSources = true

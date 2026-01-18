@@ -9,7 +9,7 @@ import javax.annotation.Nonnull;
 
 /**
  * This is an example command that will simply print the name of the plugin in chat when used.
- */
+
 public class ExampleCommand extends CommandBase {
     private final String pluginName;
     private final String pluginVersion;
@@ -26,3 +26,4 @@ public class ExampleCommand extends CommandBase {
         ctx.sendMessage(Message.raw("Hello from the " + pluginName + " v" + pluginVersion + " plugin!"));
     }
 }
+*/
