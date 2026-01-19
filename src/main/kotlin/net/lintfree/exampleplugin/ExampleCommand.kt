@@ -14,6 +14,7 @@ class ExampleCommand(pluginName: String?, pluginVersion: String?) :
 	private val pluginName: String?
 	private val pluginVersion: String?
 
+
 	init {
 		this.setPermissionGroup(GameMode.Adventure) // Allows the command to be used by anyone, not just OP
 		this.pluginName = pluginName
@@ -21,6 +22,6 @@ class ExampleCommand(pluginName: String?, pluginVersion: String?) :
 	}
 
 	override fun executeSync(@Nonnull ctx: CommandContext) {
-		ctx.sendMessage(Message.raw("Hello from the $pluginName version $pluginVersion plugin!"))
+		ctx.sendMessage(Message.raw("Hello from the $pluginName version $pluginVersion plugin! \n Kehaan is a poopy head"))
 	}
 }
